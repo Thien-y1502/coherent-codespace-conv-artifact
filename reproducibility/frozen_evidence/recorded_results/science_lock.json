@@ -1,0 +1,39 @@
+{
+  "QPU_submit_enabled": false,
+  "noise_grid": [
+    0,
+    0.001,
+    0.005,
+    0.01,
+    0.03,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1
+  ],
+  "optional_7q_shots": {
+    "R7_DEST_PHASE_STABILIZER": 256,
+    "R7_MOVE_ECHO": 256
+  },
+  "run_id": "QPAGE-H1-PHYSICAL-PRIMITIVE-PREFLIGHT-20261020",
+  "shots": {
+    "CODE_B_ZPARITY": 256,
+    "CODE_P_XPARITY": 256,
+    "CTX_X": 256,
+    "CTX_Y": 256,
+    "CTX_Z": 256,
+    "M0_ZERO": 128,
+    "M1_ADDR1": 128,
+    "M2_DATA1": 128,
+    "PATH_ERASE": 256,
+    "RECOVER_X_MIDDLE": 256,
+    "SWITCH_ECHO": 256,
+    "SWITCH_ONE_BRANCH": 256,
+    "SYN_NOERROR": 256,
+    "SYN_X_MIDDLE": 256,
+    "WHICH_TIER_LEAK": 256
+  },
+  "source_hash": "a0dffd9cd6b09cbf0bc603bc79f2cd24415ac34b01f89902df4e9d9b650d0335"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Coherent Code-Space Conversion and Register Transfer for Logical Quantum Pages: Exact-Circuit and Restricted-Noise Analysis",
+  "format": "IEEEtran[conference] from user supplied IEEE_mau(9).zip; not IEEE journal class",
+  "pages": 18,
+  "references_used": 35,
+  "author_order": [
+    "Nguyen Minh Tuan",
+    "Bui Phi Hung"
+  ],
+  "source_zip_filename": "QPAGE_PHYSICAL_PREFLIGHT_20261104.zip",
+  "source_zip_sha256": "e608cda5811bf48c3b565b055401bd2e9d861c7a590886d5495c7c8940da42d8",
+  "observed_QPU_jobs": 0,
+  "note": "No experiment changed. Figures are sourced from frozen CSV or are labeled conceptual/mathematical."
+}

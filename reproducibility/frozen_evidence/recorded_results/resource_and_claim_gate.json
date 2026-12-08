@@ -1,0 +1,58 @@
+{
+  "action_gates": {
+    "COH_TWO_PAGES": {
+      "physical_status": "NOT_TESTED_MULTI_PAGE_ADDRESS",
+      "physical_tier_move": false
+    },
+    "CREATE": {
+      "physical_status": "OWNER_PREPARATION_REQUIRED",
+      "physical_tier_move": false
+    },
+    "RELEASE": {
+      "physical_status": "OWNER_AUTH_REQUIRED",
+      "physical_tier_move": false
+    },
+    "STAY": {
+      "physical_status": "IDENTITY_ASSUMED",
+      "physical_tier_move": false
+    },
+    "SWAP_FC": {
+      "physical_status": "NOT_TESTED_PHYSICAL_TIER_TRANSFER",
+      "physical_tier_move": true
+    },
+    "SWAP_FF": {
+      "physical_status": "NOT_TESTED_PHYSICAL_TIER_TRANSFER",
+      "physical_tier_move": true
+    },
+    "SWAP_FP": {
+      "physical_status": "PARTIAL_CODE_CONVERSION_ONLY_NO_TIER_MOVE",
+      "physical_tier_move": true
+    },
+    "SWAP_PC": {
+      "physical_status": "NOT_TESTED_PHYSICAL_TIER_TRANSFER",
+      "physical_tier_move": true
+    }
+  },
+  "conclusion": "PHYSICAL_SUBTASK_READY_FOR_OPTIONAL_DIAGNOSTICS; TOP_JOURNAL_ALGORITHM_QPU_NO_GO",
+  "full_physical_migration": "NOT_TESTED",
+  "physical_admissible_paging_moves": [],
+  "project": "QPAGE_H1_UNIFIED_ONLINE_PAGING",
+  "qpu_algorithm_novelty": "UNRESOLVED",
+  "subtasks": {
+    "coherent_code_basis_roundtrip": {
+      "circuit": "SWITCH_ECHO",
+      "does_not_prove": "moving a page between devices/tiers",
+      "status": "IDEAL_CIRCUIT_PASS"
+    },
+    "phase_branch_leakage": {
+      "circuit": "WHICH_TIER_LEAK",
+      "does_not_prove": "physical source of which-path noise",
+      "status": "IDEAL_CIRCUIT_PASS"
+    },
+    "restricted_x_syndrome": {
+      "circuit": "RECOVER_X_MIDDLE",
+      "does_not_prove": "general QEC under X,Y,Z, correlated noise",
+      "status": "IDEAL_CIRCUIT_PASS"
+    }
+  }
+}

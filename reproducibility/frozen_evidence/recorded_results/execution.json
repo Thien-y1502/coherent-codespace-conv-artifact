@@ -1,0 +1,10 @@
+{
+  "method_state": "MODEL_AND_CIRCUIT_QA_ONLY",
+  "numpy_version": "2.4.6",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "qpu_jobs_submitted": 0,
+  "run_state": "FRESH_COMPUTED",
+  "sdk_connected": false,
+  "spark_used_here": 0
+}

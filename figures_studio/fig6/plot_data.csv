@@ -1,0 +1,16 @@
+circuit,stage,stage_name,planned_shots,est_cz,ideal_p0
+M0_ZERO,0,0 Mapping,128,0,1.0
+M1_ADDR1,0,0 Mapping,128,0,0.0
+M2_DATA1,0,0 Mapping,128,0,1.0
+CTX_Z,1,1 Context,256,0,1.0
+CTX_X,1,1 Context,256,0,1.0
+CTX_Y,1,1 Context,256,0,1.0
+SWITCH_ECHO,2,2 Address,256,22,1.0
+WHICH_TIER_LEAK,2,2 Address,256,23,0.5
+PATH_ERASE,2,2 Address,256,24,1.0
+SWITCH_ONE_BRANCH,2,2 Address,256,22,0.0
+CODE_B_ZPARITY,3,3 Parity,256,2,0.0
+CODE_P_XPARITY,3,3 Parity,256,11,0.0
+SYN_NOERROR,4,4 Recovery,256,24,1.0
+SYN_X_MIDDLE,4,4 Recovery,256,24,1.0
+RECOVER_X_MIDDLE,4,4 Recovery,256,36,1.0

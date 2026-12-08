@@ -1,0 +1,1 @@
+Run `python generate_figures.py` from any directory after installing numpy and matplotlib to regenerate all diagrams and empirical charts from the included frozen_evidence data. The original source-workspace scripts are also retained as provenance and may use absolute historical workspace paths.

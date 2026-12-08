@@ -1,0 +1,43 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiSlate}{HTML}{334155}
+\definecolor{fillBlue}{HTML}{EFF6FB}
+\definecolor{fillGreen}{HTML}{ECFDF5}
+\definecolor{fillAmber}{HTML}{FFFBEB}
+\definecolor{fillVerm}{HTML}{FFF5F0}
+
+\begin{document}
+\rmfamily
+\begin{tikzpicture}[
+    every node/.style={font=\rmfamily\normalsize},
+    s_ideal/.style={draw=oiBlue, line width=0.95pt, rounded corners=3pt, fill=fillBlue, align=center, inner sep=5pt, minimum height=16mm, minimum width=29mm},
+    s_model/.style={draw=oiGreen, line width=0.95pt, rounded corners=3pt, fill=fillGreen, align=center, inner sep=5pt, minimum height=16mm, minimum width=29mm},
+    s_unver/.style={draw=oiAmber!85!black, line width=0.95pt, rounded corners=3pt, fill=fillAmber, align=center, inner sep=5pt, minimum height=16mm, minimum width=29mm},
+    s_noqpu/.style={draw=oiVerm, line width=1.0pt, rounded corners=3pt, fill=fillVerm, align=center, inner sep=5pt, minimum height=16mm, minimum width=29mm},
+    arrow/.style={-{Stealth[length=2.3mm,width=1.5mm]}, line width=0.9pt, draw=oiSlate}
+]
+
+\node[s_ideal] (n1) {\textbf{6q Controlled}\\\textbf{Switch}\\Ideal Statevector};
+\node[s_ideal, right=7mm of n1] (n2) {\textbf{7q Register}\\\textbf{Echo}\\Ideal (with $R$)};
+\node[s_model, right=7mm of n2] (n3) {\textbf{Restricted}\\\textbf{X-Noise}\\Stipulated CPTP};
+\node[s_unver, right=7mm of n3] (n4) {\textbf{Heterogeneous}\\\textbf{Tier Move}\\Unverified};
+\node[s_noqpu, right=7mm of n4] (n5) {\textbf{Real QPU}\\\textbf{Execution}\\Zero Jobs Run};
+
+\draw[arrow] (n1.east) -- (n2.west);
+\draw[arrow] (n2.east) -- (n3.west);
+\draw[arrow] (n3.east) -- (n4.west);
+\draw[arrow] (n4.east) -- (n5.west);
+
+\node[font=\rmfamily\small, text=oiSlate, align=center, below=6mm of n3] {Certification levels must not be conflated: each boundary requires independent fault-model and hardware evidence.};
+
+\end{tikzpicture}
+\end{document}

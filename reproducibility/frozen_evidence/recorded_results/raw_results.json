@@ -1,0 +1,452 @@
+{
+  "action_gate": {
+    "action_gates": {
+      "COH_TWO_PAGES": {
+        "physical_status": "NOT_TESTED_MULTI_PAGE_ADDRESS",
+        "physical_tier_move": false
+      },
+      "CREATE": {
+        "physical_status": "OWNER_PREPARATION_REQUIRED",
+        "physical_tier_move": false
+      },
+      "RELEASE": {
+        "physical_status": "OWNER_AUTH_REQUIRED",
+        "physical_tier_move": false
+      },
+      "STAY": {
+        "physical_status": "IDENTITY_ASSUMED",
+        "physical_tier_move": false
+      },
+      "SWAP_FC": {
+        "physical_status": "NOT_TESTED_PHYSICAL_TIER_TRANSFER",
+        "physical_tier_move": true
+      },
+      "SWAP_FF": {
+        "physical_status": "NOT_TESTED_PHYSICAL_TIER_TRANSFER",
+        "physical_tier_move": true
+      },
+      "SWAP_FP": {
+        "physical_status": "PARTIAL_CODE_CONVERSION_ONLY_NO_TIER_MOVE",
+        "physical_tier_move": true
+      },
+      "SWAP_PC": {
+        "physical_status": "NOT_TESTED_PHYSICAL_TIER_TRANSFER",
+        "physical_tier_move": true
+      }
+    },
+    "conclusion": "PHYSICAL_SUBTASK_READY_FOR_OPTIONAL_DIAGNOSTICS; TOP_JOURNAL_ALGORITHM_QPU_NO_GO",
+    "full_physical_migration": "NOT_TESTED",
+    "physical_admissible_paging_moves": [],
+    "project": "QPAGE_H1_UNIFIED_ONLINE_PAGING",
+    "qpu_algorithm_novelty": "UNRESOLVED",
+    "subtasks": {
+      "coherent_code_basis_roundtrip": {
+        "circuit": "SWITCH_ECHO",
+        "does_not_prove": "moving a page between devices/tiers",
+        "status": "IDEAL_CIRCUIT_PASS"
+      },
+      "phase_branch_leakage": {
+        "circuit": "WHICH_TIER_LEAK",
+        "does_not_prove": "physical source of which-path noise",
+        "status": "IDEAL_CIRCUIT_PASS"
+      },
+      "restricted_x_syndrome": {
+        "circuit": "RECOVER_X_MIDDLE",
+        "does_not_prove": "general QEC under X,Y,Z, correlated noise",
+        "status": "IDEAL_CIRCUIT_PASS"
+      }
+    }
+  },
+  "circuit_ideal_results": {
+    "CODE_B_ZPARITY": {
+      "address_measured_zero_probability": 2.220446049250313e-16,
+      "logical_measured_zero_probability": 0.5000000000000001,
+      "resources": {
+        "estimated_CZ_before_routing": 2,
+        "logical_CCX": 0,
+        "logical_CX": 2,
+        "logical_CZ": 0,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 4,
+        "single_qubit_ops": 2
+      },
+      "shots": 256,
+      "stage": 3,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "CODE_P_XPARITY": {
+      "address_measured_zero_probability": 1.4432899320127035e-15,
+      "logical_measured_zero_probability": 0.5000000000000007,
+      "resources": {
+        "estimated_CZ_before_routing": 11,
+        "logical_CCX": 0,
+        "logical_CX": 8,
+        "logical_CZ": 3,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 22,
+        "single_qubit_ops": 11
+      },
+      "shots": 256,
+      "stage": 3,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "CTX_X": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 1.0,
+      "resources": {
+        "estimated_CZ_before_routing": 0,
+        "logical_CCX": 0,
+        "logical_CX": 0,
+        "logical_CZ": 0,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 4,
+        "single_qubit_ops": 4
+      },
+      "shots": 256,
+      "stage": 1,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "CTX_Y": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 0.5000000000000004,
+      "resources": {
+        "estimated_CZ_before_routing": 0,
+        "logical_CCX": 0,
+        "logical_CX": 0,
+        "logical_CZ": 0,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 5,
+        "single_qubit_ops": 5
+      },
+      "shots": 256,
+      "stage": 1,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "CTX_Z": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 0.5000000000000002,
+      "resources": {
+        "estimated_CZ_before_routing": 0,
+        "logical_CCX": 0,
+        "logical_CX": 0,
+        "logical_CZ": 0,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 3,
+        "single_qubit_ops": 3
+      },
+      "shots": 256,
+      "stage": 1,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "M0_ZERO": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 1.0,
+      "resources": {
+        "estimated_CZ_before_routing": 0,
+        "logical_CCX": 0,
+        "logical_CX": 0,
+        "logical_CZ": 0,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 0,
+        "single_qubit_ops": 0
+      },
+      "shots": 128,
+      "stage": 0,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "M1_ADDR1": {
+      "address_measured_zero_probability": 0.0,
+      "logical_measured_zero_probability": 1.0,
+      "resources": {
+        "estimated_CZ_before_routing": 0,
+        "logical_CCX": 0,
+        "logical_CX": 0,
+        "logical_CZ": 0,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 1,
+        "single_qubit_ops": 1
+      },
+      "shots": 128,
+      "stage": 0,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "M2_DATA1": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 0.0,
+      "resources": {
+        "estimated_CZ_before_routing": 0,
+        "logical_CCX": 0,
+        "logical_CX": 0,
+        "logical_CZ": 0,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 1,
+        "single_qubit_ops": 1
+      },
+      "shots": 128,
+      "stage": 0,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "PATH_ERASE": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 1.0,
+      "resources": {
+        "estimated_CZ_before_routing": 24,
+        "logical_CCX": 0,
+        "logical_CX": 18,
+        "logical_CZ": 6,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 40,
+        "single_qubit_ops": 16
+      },
+      "shots": 256,
+      "stage": 2,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "RECOVER_X_MIDDLE": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 1.0,
+      "resources": {
+        "estimated_CZ_before_routing": 36,
+        "logical_CCX": 1,
+        "logical_CX": 24,
+        "logical_CZ": 6,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 48,
+        "single_qubit_ops": 17
+      },
+      "shots": 256,
+      "stage": 4,
+      "syndrome_s0_one_probability": 0.9999999999999991,
+      "syndrome_s1_one_probability": 0.9999999999999991
+    },
+    "SWITCH_ECHO": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 1.0,
+      "resources": {
+        "estimated_CZ_before_routing": 22,
+        "logical_CCX": 0,
+        "logical_CX": 16,
+        "logical_CZ": 6,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 38,
+        "single_qubit_ops": 16
+      },
+      "shots": 256,
+      "stage": 2,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "SWITCH_ONE_BRANCH": {
+      "address_measured_zero_probability": 1.3322676295501878e-15,
+      "logical_measured_zero_probability": 1.0,
+      "resources": {
+        "estimated_CZ_before_routing": 22,
+        "logical_CCX": 0,
+        "logical_CX": 16,
+        "logical_CZ": 6,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 37,
+        "single_qubit_ops": 15
+      },
+      "shots": 256,
+      "stage": 2,
+      "syndrome_s0_one_probability": 0.0,
+      "syndrome_s1_one_probability": 0.0
+    },
+    "SYN_NOERROR": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 0.5000000000000004,
+      "resources": {
+        "estimated_CZ_before_routing": 24,
+        "logical_CCX": 0,
+        "logical_CX": 18,
+        "logical_CZ": 6,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 39,
+        "single_qubit_ops": 15
+      },
+      "shots": 256,
+      "stage": 4,
+      "syndrome_s0_one_probability": 5.007417855406812e-33,
+      "syndrome_s1_one_probability": 6.5481618109166e-33
+    },
+    "SYN_X_MIDDLE": {
+      "address_measured_zero_probability": 1.0,
+      "logical_measured_zero_probability": 0.5000000000000004,
+      "resources": {
+        "estimated_CZ_before_routing": 24,
+        "logical_CCX": 0,
+        "logical_CX": 18,
+        "logical_CZ": 6,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 40,
+        "single_qubit_ops": 16
+      },
+      "shots": 256,
+      "stage": 4,
+      "syndrome_s0_one_probability": 0.9999999999999992,
+      "syndrome_s1_one_probability": 0.9999999999999992
+    },
+    "WHICH_TIER_LEAK": {
+      "address_measured_zero_probability": 0.5000000000000004,
+      "logical_measured_zero_probability": 1.0,
+      "resources": {
+        "estimated_CZ_before_routing": 23,
+        "logical_CCX": 0,
+        "logical_CX": 17,
+        "logical_CZ": 6,
+        "n_qubits": 6,
+        "no_live_transpilation": true,
+        "operations": 39,
+        "single_qubit_ops": 16
+      },
+      "shots": 256,
+      "stage": 2,
+      "syndrome_s0_one_probability": 0.49999999999999933,
+      "syndrome_s1_one_probability": 0.0
+    }
+  },
+  "hardware_gate": "NOT_TESTED",
+  "historical_v6_reused": "NO; unresolved cross-basis discrepancy must remain recorded",
+  "logical_noise_model": [
+    {
+      "analytical_logical_X_probability": 0,
+      "matrix_check_trace_distance": 2.220446049250313e-16,
+      "physical_independent_X_probability": 0,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 2.998e-06,
+      "matrix_check_trace_distance": 2.775563914309996e-16,
+      "physical_independent_X_probability": 0.001,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 7.474999999999999e-05,
+      "matrix_check_trace_distance": 2.7758286121060127e-16,
+      "physical_independent_X_probability": 0.005,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 0.000298,
+      "matrix_check_trace_distance": 1.6664187391102203e-16,
+      "physical_independent_X_probability": 0.01,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 0.002646,
+      "matrix_check_trace_distance": 2.226951262285226e-16,
+      "physical_independent_X_probability": 0.03,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 0.007250000000000001,
+      "matrix_check_trace_distance": 1.1275702593849246e-16,
+      "physical_independent_X_probability": 0.05,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 0.028000000000000004,
+      "matrix_check_trace_distance": 3.41740524767431e-16,
+      "physical_independent_X_probability": 0.1,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 0.10400000000000002,
+      "matrix_check_trace_distance": 4.163336342344337e-16,
+      "physical_independent_X_probability": 0.2,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 0.21599999999999997,
+      "matrix_check_trace_distance": 1.8041124150158794e-16,
+      "physical_independent_X_probability": 0.3,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 0.5,
+      "matrix_check_trace_distance": 2.220446049250313e-16,
+      "physical_independent_X_probability": 0.5,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    },
+    {
+      "analytical_logical_X_probability": 1,
+      "matrix_check_trace_distance": 2.220446049250313e-16,
+      "physical_independent_X_probability": 1,
+      "provenance": "exact_CPTP_mixture_model_NOT_QPU"
+    }
+  ],
+  "novelty_gate": "UNRESOLVED",
+  "optional_register_movement_check": {
+    "fixed_address_destination_bell_overlap": 0.9999999999999996,
+    "reference_echo": {
+      "full_coherent_echo_overlap": 0.9999999999999993,
+      "intra_backend_swap_only": true,
+      "not_heterogeneous_physical_memory": true,
+      "reference_untouched": true
+    }
+  },
+  "physics_scope": "3-qubit bit/phase repetition codes; code-space switch only; no tier physical transport",
+  "science_lock": {
+    "QPU_submit_enabled": false,
+    "noise_grid": [
+      0,
+      0.001,
+      0.005,
+      0.01,
+      0.03,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      1
+    ],
+    "optional_7q_shots": {
+      "R7_DEST_PHASE_STABILIZER": 256,
+      "R7_MOVE_ECHO": 256
+    },
+    "run_id": "QPAGE-H1-PHYSICAL-PRIMITIVE-PREFLIGHT-20261020",
+    "shots": {
+      "CODE_B_ZPARITY": 256,
+      "CODE_P_XPARITY": 256,
+      "CTX_X": 256,
+      "CTX_Y": 256,
+      "CTX_Z": 256,
+      "M0_ZERO": 128,
+      "M1_ADDR1": 128,
+      "M2_DATA1": 128,
+      "PATH_ERASE": 256,
+      "RECOVER_X_MIDDLE": 256,
+      "SWITCH_ECHO": 256,
+      "SWITCH_ONE_BRANCH": 256,
+      "SYN_NOERROR": 256,
+      "SYN_X_MIDDLE": 256,
+      "WHICH_TIER_LEAK": 256
+    },
+    "source_hash": "a0dffd9cd6b09cbf0bc603bc79f2cd24415ac34b01f89902df4e9d9b650d0335"
+  }
+}

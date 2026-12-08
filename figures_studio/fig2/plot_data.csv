@@ -1,0 +1,8 @@
+circuit,label,p0_addr,s0_one,s1_one
+SWITCH_ECHO,Switch echo,1.0,0.0,0.0
+WHICH_TIER_LEAK,Path leaked,0.5,0.5,0.0
+PATH_ERASE,Path erased,1.0,0.0,0.0
+SWITCH_ONE_BRANCH,One branch,0.0,0.0,0.0
+SYN_NOERROR,Syn. no-err,1.0,0.0,0.0
+SYN_X_MIDDLE,Syn. X-mid,1.0,1.0,1.0
+RECOVER_X_MIDDLE,Recov. X-mid,1.0,1.0,1.0

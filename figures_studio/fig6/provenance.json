@@ -1,0 +1,28 @@
+{
+  "stem": "fig6",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:56:19.461103+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig6.pdf",
+      "sha256": "fbd7eb5b99b7d215ff6c0e760f19409cc2185b4262de34bc145b74953b2db760"
+    },
+    "svg": {
+      "file": "fig6.svg",
+      "sha256": "76a8c0740d5faed6f5cd7712a7f5aaa60d6ae05aba38203ee663b2d42564ada6"
+    },
+    "png": {
+      "file": "fig6.png",
+      "sha256": "b405d3acd5e0710f7120a7d43352dfccb4d934ce8b129d94a94a3095e5fbd597"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "066a047b24667a14601d0694a81564cbb984d11f9c286fef23d5e5c285b4f31b"
+    }
+  ],
+  "notes": "Pre-routing CZ gate counts across all 15 ideal six-qubit diagnostic circuits"
+}

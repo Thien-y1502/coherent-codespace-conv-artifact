@@ -1,0 +1,7 @@
+circuit,qubits,regime,est_cz
+SWITCH_ECHO,6,Tested 6q,22
+WHICH_TIER_LEAK,6,Tested 6q,23
+PATH_ERASE,6,Tested 6q,24
+RECOVER_X_MIDDLE,6,Tested 6q,36
+R7_DEST_PHASE_STABILIZER,7,Optional 7q,35
+R7_MOVE_ECHO,7,Optional 7q,70

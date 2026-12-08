@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:59:15.017852+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "c743c2339e6da11f255b947e1a74be38af1adfec87168919230314a7c060bd68"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "a6e852156c2a0ea46d59a7991c51a7b848c6d67468da593c0999da4ea74dcffd"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "9ebcfcc2b94f69d60439c6f6ec29a2508019766a34ca6c010e1f134f77358a37"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "975918d851dd09eda5cf2e9e5d6a7f165636a39ed3d268700bf5d44cf4ccb595"
+    }
+  ],
+  "notes": "Exact statevector address interference P(0) and ancilla marker/parity readouts"
+}

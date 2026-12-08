@@ -1,0 +1,52 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\newcommand{\ket}[1]{|#1\rangle}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiSlate}{HTML}{334155}
+\definecolor{fillBlue}{HTML}{EFF6FB}
+\definecolor{fillGreen}{HTML}{ECFDF5}
+\definecolor{fillAmber}{HTML}{FFFBEB}
+\definecolor{fillVerm}{HTML}{FFF5F0}
+
+\begin{document}
+\rmfamily
+\begin{tikzpicture}[
+    every node/.style={font=\rmfamily\normalsize},
+    innode/.style={draw=oiBlue, line width=0.95pt, rounded corners=3pt, fill=fillBlue, align=center, inner sep=5pt, minimum height=19mm, minimum width=36mm},
+    opnode/.style={draw=oiAmber!85!black, line width=1.05pt, rounded corners=3pt, fill=fillAmber, align=center, inner sep=5pt, minimum height=19mm, minimum width=38mm},
+    b0node/.style={draw=oiSlate, line width=0.95pt, rounded corners=3pt, fill=white, align=center, inner sep=5pt, minimum height=12mm, minimum width=38mm},
+    b1node/.style={draw=oiGreen, line width=1.05pt, rounded corners=3pt, fill=fillGreen, align=center, inner sep=5pt, minimum height=14mm, minimum width=38mm},
+    arrow/.style={-{Stealth[length=2.4mm,width=1.6mm]}, line width=0.95pt, draw=oiSlate},
+    darrow/.style={-{Stealth[length=2.4mm,width=1.6mm]}, line width=0.9pt, draw=oiVerm, dashed},
+    lbl/.style={font=\rmfamily\small\bfseries, fill=white, inner sep=1.5pt}
+]
+
+\node[innode] (in) {\textbf{Coherent Input}\\Address $A$: $a\ket{0}+b\ket{1}$\\Source $S$: $V_B\ket{\psi}$\\Blank target $T$: $\ket{000}$};
+\node[opnode, right=12mm of in] (op) {\textbf{Controlled Map}\\$F_{A,S,T}$: $3$ $\mathrm{CSW}$ gates\\$K_{A,T}$: $3$ $\mathrm{CH}$ gates\\$W = K_{A,T} F_{A,S,T}$};
+
+% Output branches aligned strictly via --| elbows
+\node[b0node, right=18mm of op, yshift=11mm] (b0) {\textbf{Branch $A=0$}\\$S = V_B\ket{\psi}$, $T = \ket{000}$\\(source stays)};
+\node[b1node, right=18mm of op, yshift=-11mm] (b1) {\textbf{Branch $A=1$}\\$S = \ket{000}$, $T = V_P\ket{\psi}$\\(moved \& converted)};
+
+\draw[arrow] (in.east) -- node[lbl, above=2pt, text=oiSlate]{init} (op.west);
+
+% Orthogonal split elbows from op.east
+\coordinate (split) at ($(op.east) + (7mm, 0)$);
+\draw[line width=0.95pt, draw=oiSlate] (op.east) -- (split);
+\draw[arrow] (split) |- node[lbl, pos=0.72, above=1.5pt, text=oiSlate]{$A=0$} (b0.west);
+\draw[arrow] (split) |- node[lbl, pos=0.72, below=1.5pt, text=oiGreen]{$A=1$} (b1.west);
+
+% Reference R and echo inverse note below
+\node[font=\rmfamily\small, text=oiSlate, align=center, below=10mm of op] (note) {Untouched reference $R$; ideal transfer on distinct wires (not calibrated hardware tiers)};
+\draw[darrow] (note.north) -- node[font=\rmfamily\small, text=oiVerm, right=2pt]{$W^\dagger$ echo} (op.south);
+
+\end{tikzpicture}
+\end{document}

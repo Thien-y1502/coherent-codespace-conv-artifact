@@ -1,0 +1,12 @@
+physical_independent_X_probability,analytical_logical_X_probability,matrix_check_trace_distance,provenance
+0,0,2.220446049250313e-16,exact_CPTP_mixture_model_NOT_QPU
+0.001,2.998e-06,2.775563914309996e-16,exact_CPTP_mixture_model_NOT_QPU
+0.005,7.474999999999999e-05,2.7758286121060127e-16,exact_CPTP_mixture_model_NOT_QPU
+0.01,0.000298,1.6664187391102203e-16,exact_CPTP_mixture_model_NOT_QPU
+0.03,0.002646,2.226951262285226e-16,exact_CPTP_mixture_model_NOT_QPU
+0.05,0.007250000000000001,1.1275702593849246e-16,exact_CPTP_mixture_model_NOT_QPU
+0.1,0.028000000000000004,3.41740524767431e-16,exact_CPTP_mixture_model_NOT_QPU
+0.2,0.10400000000000002,4.163336342344337e-16,exact_CPTP_mixture_model_NOT_QPU
+0.3,0.21599999999999997,1.8041124150158794e-16,exact_CPTP_mixture_model_NOT_QPU
+0.5,0.5,2.220446049250313e-16,exact_CPTP_mixture_model_NOT_QPU
+1,1,2.220446049250313e-16,exact_CPTP_mixture_model_NOT_QPU
