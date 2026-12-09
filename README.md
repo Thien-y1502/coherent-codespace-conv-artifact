@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible QASM circuits, ideal statevector observations, restricted X-noise tables, and figure artifacts.
+Reproducible QASM circuits, ideal statevector observations, multi-regime Pauli noise, continuous which-path leakage, two-qubit gate-noise stress tests, and figure artifacts.
 
 ## Repository Structure
 

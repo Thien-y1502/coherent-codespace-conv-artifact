@@ -1,16 +1,13 @@
 {
   "title": "Coherent Code-Space Conversion and Register Transfer for Logical Quantum Pages: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducible QASM circuits, ideal statevector observations, restricted X-noise tables, and figure artifacts.",
+  "description": "Reproducible QASM circuits, ideal statevector observations, multi-regime Pauli noise, continuous which-path leakage, two-qubit gate-noise stress tests, and figure artifacts.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "quantum-memory",
-    "coherent-control",
-    "code-conversion",
-    "qasm",
-    "statevector"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

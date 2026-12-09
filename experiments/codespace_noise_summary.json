@@ -1,0 +1,119 @@
+{
+  "pauli_p005": [
+    {
+      "p": 0.05,
+      "regime": "X_only",
+      "B_Fe": 0.9927499999999998,
+      "B_infidelity": 0.007250000000000201,
+      "P_Fe": 0.864499999999999,
+      "P_infidelity": 0.13550000000000095,
+      "bare_qubit_infidelity": 0.05
+    },
+    {
+      "p": 0.05,
+      "regime": "Z_only",
+      "B_Fe": 0.8644999999999999,
+      "B_infidelity": 0.13550000000000006,
+      "P_Fe": 0.992749999999999,
+      "P_infidelity": 0.007250000000000978,
+      "bare_qubit_infidelity": 0.05
+    },
+    {
+      "p": 0.05,
+      "regime": "depolarizing",
+      "B_Fe": 0.9048888888888884,
+      "B_infidelity": 0.09511111111111159,
+      "P_Fe": 0.9048888888888874,
+      "P_infidelity": 0.09511111111111259,
+      "bare_qubit_infidelity": 0.05
+    }
+  ],
+  "pauli_p010": [
+    {
+      "p": 0.1,
+      "regime": "X_only",
+      "B_Fe": 0.9720000000000002,
+      "B_infidelity": 0.027999999999999803,
+      "P_Fe": 0.7559999999999995,
+      "P_infidelity": 0.24400000000000055,
+      "bare_qubit_infidelity": 0.1
+    },
+    {
+      "p": 0.1,
+      "regime": "Z_only",
+      "B_Fe": 0.7560000000000001,
+      "B_infidelity": 0.24399999999999988,
+      "P_Fe": 0.9719999999999993,
+      "P_infidelity": 0.02800000000000069,
+      "bare_qubit_infidelity": 0.1
+    },
+    {
+      "p": 0.1,
+      "regime": "depolarizing",
+      "B_Fe": 0.8191111111111113,
+      "B_infidelity": 0.18088888888888865,
+      "P_Fe": 0.8191111111111107,
+      "P_infidelity": 0.18088888888888932,
+      "bare_qubit_infidelity": 0.1
+    }
+  ],
+  "which_path_max_abs_diff": 3.3306690738754696e-16,
+  "gate_noise_p005": [
+    {
+      "circuit": "SWITCH_ECHO",
+      "n_qubits": 6,
+      "est_CZ": 22,
+      "p2q": 0.005,
+      "addr_p0": 0.954115324516781,
+      "logical_p0": 0.954115324516781,
+      "addr_loss": 0.04588467548321895
+    },
+    {
+      "circuit": "RECOVER_X_MIDDLE",
+      "n_qubits": 6,
+      "est_CZ": 36,
+      "p2q": 0.005,
+      "addr_p0": 0.9541153245167809,
+      "logical_p0": 0.916876278410871,
+      "addr_loss": 0.04588467548321906
+    },
+    {
+      "circuit": "R7_MOVE_ECHO",
+      "n_qubits": 7,
+      "est_CZ": 70,
+      "p2q": 0.005,
+      "addr_p0": 0.8807314770352461,
+      "logical_p0": 0.8807314770352461,
+      "addr_loss": 0.11926852296475388
+    }
+  ],
+  "gate_noise_p010": [
+    {
+      "circuit": "SWITCH_ECHO",
+      "n_qubits": 6,
+      "est_CZ": 22,
+      "p2q": 0.01,
+      "addr_p0": 0.9122280674195185,
+      "logical_p0": 0.9122280674195185,
+      "addr_loss": 0.08777193258048155
+    },
+    {
+      "circuit": "RECOVER_X_MIDDLE",
+      "n_qubits": 6,
+      "est_CZ": 36,
+      "p2q": 0.01,
+      "addr_p0": 0.9122280674195171,
+      "logical_p0": 0.8472320693225203,
+      "addr_loss": 0.08777193258048288
+    },
+    {
+      "circuit": "R7_MOVE_ECHO",
+      "n_qubits": 7,
+      "est_CZ": 70,
+      "p2q": 0.01,
+      "addr_p0": 0.7896131165219784,
+      "logical_p0": 0.7896131165219784,
+      "addr_loss": 0.2103868834780216
+    }
+  ]
+}
