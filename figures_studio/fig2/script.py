@@ -70,8 +70,8 @@ ax2.set_title("(b) Ancilla Marker & Parity Readout", fontsize=10.0, pad=6)
 style_axes(ax2, grid="major")
 ax2.xaxis.grid(False)
 
-place_panel_top_legend(ax1, ncol=1, fontsize=8.4, title_above=False)
-place_panel_top_legend(ax2, ncol=2, fontsize=8.4, title_above=False)
+place_panel_top_legend(ax1, ncol=1, fontsize=8.5, title_above=False)
+place_panel_top_legend(ax2, ncol=2, fontsize=8.5, title_above=False)
 export_figure(
     fig,
     OUT,
