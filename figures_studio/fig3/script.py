@@ -10,7 +10,7 @@ for cand in [OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"]:
     if (cand / "q1_figure_kit.py").exists():
         sys.path.insert(0, str(cand))
         break
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure, place_top_legend
+from q1_figure_kit import OI, apply_style, style_axes, add_clean_lateral_callout, export_figure, place_top_legend
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
@@ -19,7 +19,7 @@ rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
 p_pts = np.array([float(r["p"]) for r in rows])
 pl_pts = np.array([float(r["p_L_analytic"]) for r in rows])
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.40))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.20), constrained_layout=True)
 
 # Panel (a): Beneficial regime 0 <= p <= 0.5
 px1 = np.linspace(0.0, 0.5, 250)
@@ -29,14 +29,16 @@ ax1.plot(px1, pl1, color=OI["blue"], linewidth=2.1, label=r"$3p^2 - 2p^3$ (analy
 ax1.plot(px1, px1, color=OI["slate"], linestyle="--", linewidth=1.2, label=r"Physical baseline $p$")
 mask1 = p_pts <= 0.5
 ax1.scatter(p_pts[mask1], pl_pts[mask1], facecolor="white", edgecolor=OI["vermilion"], linewidth=1.3, s=42, zorder=5, label="CPTP matrix check")
-ortho_callout(
+add_clean_lateral_callout(
     ax1,
-    "Peak gain: 0.096\nat p = 0.20",
     xy=(0.20, 0.104),
-    xytext=(0.33, 0.055),
+    xytext=(0.35, 0.055),
+    text=r"Peak gain: $0.096$" + "\n" + r"at $p = 0.20$",
     color=OI["vermilion"],
-    mode="hv",
-    fontsize=9.0,
+    side="right",
+    ha="center",
+    shrinkB=6.0,
+    fontsize=8.8,
     bold=False,
 )
 ax1.set_xlim(-0.02, 0.52)
@@ -54,14 +56,16 @@ ax2.plot(px2, pl2, color=OI["blue"], linewidth=2.1, label=r"$p_L(p)$")
 ax2.plot(px2, px2, color=OI["slate"], linestyle="--", linewidth=1.2, label=r"Physical $p$")
 ax2.scatter(p_pts, pl_pts, facecolor="white", edgecolor=OI["vermilion"], linewidth=1.3, s=40, zorder=5, label="11 grid points")
 ax2.axvline(0.50, color=OI["gold"], linestyle=":", linewidth=1.5)
-ortho_callout(
+add_clean_lateral_callout(
     ax2,
-    "Crossing " + r"$p = 0.50$" + "\n(above: " + r"$p_L > p$)",
     xy=(0.50, 0.50),
-    xytext=(0.74, 0.28),
+    xytext=(0.76, 0.28),
+    text="Crossing " + r"$p = 0.50$" + "\n(above: " + r"$p_L > p$)",
     color=OI["slate"],
-    mode="hv",
-    fontsize=9.0,
+    side="right",
+    ha="center",
+    shrinkB=6.0,
+    fontsize=8.8,
     bold=False,
 )
 ax2.set_xlim(-0.03, 1.03)
@@ -73,8 +77,7 @@ style_axes(ax2, grid="major")
 ax2.xaxis.grid(False)
 
 h1, l1 = ax1.get_legend_handles_labels()
-fig.tight_layout(w_pad=1.6)
-place_top_legend(fig, handles=h1, labels=l1, ncol=2, y=1.01, fontsize=9.0)
+place_top_legend(fig, handles=h1, labels=l1, ncol=2, y=1.01, fontsize=8.8)
 export_figure(
     fig,
     OUT,

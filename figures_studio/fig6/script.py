@@ -15,9 +15,26 @@ from q1_figure_kit import OI, apply_style, style_axes, export_figure, place_top_
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
+LABEL_MAP = {
+    "M0_ZERO": r"Map 0 ($|0\rangle$)",
+    "M1_ADDR1": r"Map 1 (addr. $|1\rangle$)",
+    "M2_DATA1": r"Map 2 (data $|1\rangle$)",
+    "CTX_Z": r"Context $Z$",
+    "CTX_X": r"Context $X$",
+    "CTX_Y": r"Context $Y$",
+    "SWITCH_ECHO": "Switch echo",
+    "WHICH_TIER_LEAK": "Which-tier leak",
+    "PATH_ERASE": "Path erase",
+    "SWITCH_ONE_BRANCH": "Single-branch switch",
+    "CODE_B_ZPARITY": r"Bit-code $Z$-parity",
+    "CODE_P_XPARITY": r"Phase-code $X$-parity",
+    "SYN_NOERROR": "Syndrome (no fault)",
+    "SYN_X_MIDDLE": r"Syndrome (middle $X$)",
+    "RECOVER_X_MIDDLE": r"Recover middle $X$",
+}
 csv_path = OUT / "plot_data.csv"
 rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
-labels = [r["circuit"].replace("_", " ") for r in rows]
+labels = [LABEL_MAP.get(r["circuit"], r["circuit"].replace("_", " ").title()) for r in rows]
 cz = np.array([int(r["est_cz"]) for r in rows])
 stages = [int(r["stage"]) for r in rows]
 
@@ -30,7 +47,7 @@ stage_colors = {
 }
 cols = [stage_colors[s] for s in stages]
 
-fig, ax = plt.subplots(figsize=(7.25, 3.60))
+fig, ax = plt.subplots(figsize=(7.16, 3.30), constrained_layout=True)
 x = np.arange(len(rows))
 bars = ax.bar(x, cz, width=0.62, color=cols, edgecolor=OI["black"], linewidth=0.65)
 for bar, val in zip(bars, cz):
@@ -50,8 +67,7 @@ _leg_handles = [
 style_axes(ax, grid="major")
 ax.xaxis.grid(False)
 
-fig.tight_layout()
-place_top_legend(fig, handles=_leg_handles, labels=[h.get_label() for h in _leg_handles], ncol=2, y=1.01, fontsize=9.0)
+place_top_legend(fig, handles=_leg_handles, labels=[h.get_label() for h in _leg_handles], ncol=2, y=1.01, fontsize=8.8)
 export_figure(
     fig,
     OUT,

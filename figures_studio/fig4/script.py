@@ -14,13 +14,21 @@ from q1_figure_kit import OI, apply_style, style_axes, export_figure, place_top_
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
+LABEL_MAP = {
+    "SWITCH_ECHO": "Switch echo",
+    "WHICH_TIER_LEAK": "Which-tier leak",
+    "PATH_ERASE": "Path erase",
+    "RECOVER_X_MIDDLE": r"Recover middle $X$",
+    "R7_DEST_PHASE_STABILIZER": "7q dest. phase stabilizer",
+    "R7_MOVE_ECHO": "7q register move echo",
+}
 csv_path = OUT / "plot_data.csv"
 rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
-labels = [r["circuit"].replace("_", " ") for r in rows]
+labels = [LABEL_MAP.get(r["circuit"], r["circuit"].replace("_", " ").title()) for r in rows]
 cz = np.array([int(r["est_cz"]) for r in rows])
 reg = [r["regime"] for r in rows]
 
-fig, ax = plt.subplots(figsize=(5.6, 3.15))
+fig, ax = plt.subplots(figsize=(4.45, 2.95), constrained_layout=True)
 y = np.arange(len(rows))
 cols = [OI["blue"] if rg == "Tested 6q" else OI["gold"] for rg in reg]
 bars = ax.barh(y, cz, height=0.58, color=cols, edgecolor=OI["black"], linewidth=0.7)
@@ -43,8 +51,7 @@ ax.set_title("Selected Coherent & Move Circuit CZ Estimates", fontsize=10.2, pad
 style_axes(ax, grid="major")
 ax.yaxis.grid(False)
 
-fig.tight_layout()
-place_top_legend(fig, handles=_leg_handles, labels=[h.get_label() for h in _leg_handles], ncol=1, y=1.01, fontsize=9.0)
+place_top_legend(fig, handles=_leg_handles, labels=[h.get_label() for h in _leg_handles], ncol=1, y=1.01, fontsize=8.6)
 export_figure(
     fig,
     OUT,
