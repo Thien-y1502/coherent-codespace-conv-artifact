@@ -10,7 +10,7 @@ for cand in [OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"]:
     if (cand / "q1_figure_kit.py").exists():
         sys.path.insert(0, str(cand))
         break
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure, place_top_legend
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
@@ -19,7 +19,7 @@ rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
 p_pts = np.array([float(r["p"]) for r in rows])
 pl_pts = np.array([float(r["p_L_analytic"]) for r in rows])
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.05))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.40))
 
 # Panel (a): Beneficial regime 0 <= p <= 0.5
 px1 = np.linspace(0.0, 0.5, 250)
@@ -43,7 +43,6 @@ ax1.set_xlim(-0.02, 0.52)
 ax1.set_ylim(-0.02, 0.54)
 ax1.set_xlabel(r"Physical $X$-error probability $p$", fontsize=9.5)
 ax1.set_ylabel(r"Logical $X$-error probability $p_L$", fontsize=9.5)
-ax1.legend(loc="upper left", fontsize=9.0)
 ax1.set_title(r"(a) Suppression Regime ($p \leq 0.5$)", fontsize=10.0, pad=6)
 style_axes(ax1, grid="major")
 ax1.xaxis.grid(False)
@@ -69,12 +68,13 @@ ax2.set_xlim(-0.03, 1.03)
 ax2.set_ylim(-0.04, 1.06)
 ax2.set_xlabel(r"Physical $X$-error probability $p$", fontsize=9.5)
 ax2.set_ylabel(r"Logical $X$-error probability $p_L$", fontsize=9.5)
-ax2.legend(loc="upper left", fontsize=9.0)
 ax2.set_title("(b) Full Grid & Crossing Point", fontsize=10.0, pad=6)
 style_axes(ax2, grid="major")
 ax2.xaxis.grid(False)
 
+h1, l1 = ax1.get_legend_handles_labels()
 fig.tight_layout(w_pad=1.6)
+place_top_legend(fig, handles=h1, labels=l1, ncol=2, y=1.01, fontsize=9.0)
 export_figure(
     fig,
     OUT,

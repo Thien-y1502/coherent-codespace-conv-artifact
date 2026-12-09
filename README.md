@@ -1,8 +1,8 @@
-# Coherent Code-Space Conversion and Register Transfer for Logical Quantum Pages
+# Coherent Code-Space Conversion and Register Transfer for Logical Quantum Pages — Reproducibility & Figure Artifact
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible QASM circuits, ideal statevector observations, multi-regime Pauli noise, continuous which-path leakage, two-qubit gate-noise stress tests, and figure artifacts.
+Coherent code-space conversion statevector checks, depolarizing sweep, and figure pipelines.
 
 ## Repository Structure
 

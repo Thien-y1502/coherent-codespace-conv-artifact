@@ -11,7 +11,7 @@ for cand in [OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"]:
     if (cand / "q1_figure_kit.py").exists():
         sys.path.insert(0, str(cand))
         break
-from q1_figure_kit import OI, apply_style, style_axes, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, export_figure, place_top_legend
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
@@ -30,7 +30,7 @@ stage_colors = {
 }
 cols = [stage_colors[s] for s in stages]
 
-fig, ax = plt.subplots(figsize=(7.25, 3.25))
+fig, ax = plt.subplots(figsize=(7.25, 3.60))
 x = np.arange(len(rows))
 bars = ax.bar(x, cz, width=0.62, color=cols, edgecolor=OI["black"], linewidth=0.65)
 for bar, val in zip(bars, cz):
@@ -41,21 +41,17 @@ ax.set_xticklabels(labels, rotation=38, ha="right", fontsize=9.0)
 ax.set_ylim(0, 44)
 ax.set_ylabel("Estimated CZ count (pre-routing)", fontsize=9.5)
 ax.set_title("Pre-Routing Two-Qubit Gate Inventory Across All 15 Six-Qubit Diagnostics", fontsize=10.2, pad=6)
-ax.legend(
-    handles=[
-        Patch(facecolor=stage_colors[0], edgecolor=OI["black"], label="Stage 0\u20131: Mapping & Context (0 CZ)"),
-        Patch(facecolor=stage_colors[2], edgecolor=OI["black"], label="Stage 2: Address Control"),
-        Patch(facecolor=stage_colors[3], edgecolor=OI["black"], label="Stage 3: Parity Checks"),
-        Patch(facecolor=stage_colors[4], edgecolor=OI["black"], label="Stage 4: Recovery"),
-    ],
-    loc="upper left",
-    ncol=2,
-    fontsize=9.0,
-)
+_leg_handles = [
+    Patch(facecolor=stage_colors[0], edgecolor=OI["black"], label="Stage 0\u20131: Mapping & Context (0 CZ)"),
+    Patch(facecolor=stage_colors[2], edgecolor=OI["black"], label="Stage 2: Address Control"),
+    Patch(facecolor=stage_colors[3], edgecolor=OI["black"], label="Stage 3: Parity Checks"),
+    Patch(facecolor=stage_colors[4], edgecolor=OI["black"], label="Stage 4: Recovery"),
+]
 style_axes(ax, grid="major")
 ax.xaxis.grid(False)
 
 fig.tight_layout()
+place_top_legend(fig, handles=_leg_handles, labels=[h.get_label() for h in _leg_handles], ncol=2, y=1.01, fontsize=9.0)
 export_figure(
     fig,
     OUT,

@@ -10,7 +10,7 @@ for cand in [OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"]:
     if (cand / "q1_figure_kit.py").exists():
         sys.path.insert(0, str(cand))
         break
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure, place_top_legend
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
@@ -19,7 +19,7 @@ rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
 pa = rows[:3]
 pb = [rows[0], rows[1], rows[2], rows[4], rows[5], rows[6]]
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.05), gridspec_kw={"width_ratios": [1.0, 1.35]})
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.30), gridspec_kw={"width_ratios": [1.0, 1.35]})
 
 # Panel (a): Ideal address P(0) across coherence controls
 labs_a = [r["label"] for r in pa]
@@ -63,12 +63,12 @@ ax2.set_xticklabels(labs_b, fontsize=9.0)
 ax2.set_ylim(0, 1.22)
 ax2.set_yticks([0.0, 0.25, 0.50, 0.75, 1.00])
 ax2.set_ylabel("Ideal parity bit probability", fontsize=9.5)
-ax2.legend(loc="upper left", ncol=2, fontsize=9.0)
 ax2.set_title("(b) Ancilla Marker & Parity Readout", fontsize=10.0, pad=6)
 style_axes(ax2, grid="major")
 ax2.xaxis.grid(False)
 
 fig.tight_layout(w_pad=1.6)
+place_top_legend(fig, ncol=3, y=1.01, fontsize=9.0)
 export_figure(
     fig,
     OUT,
